@@ -71,7 +71,7 @@ saved_data = load_saved(MODEL_PATH)
 
 # Заголовок застосунку
 st.title('Передбачення продажів Rossmann')
-st.markdown('Модель для передбачення продажів в магазинах Rossmann' )
+st.markdown('Модель для передбачення продажів в магазинах Rossmann')
 
 with st.form("Store Data"):
     st.subheader("Введіть параметри для магазину:")
@@ -91,9 +91,9 @@ with st.form("Store Data"):
             "Рівень асортименту",
             options=['a','b','c'],
             format_func=lambda x: {
-                'a': 'a – базовий (basic)',
-                'b': 'b – розширений (extra)',
-                'c': 'c – повний (extended)'
+                'a': 'a - базовий (basic)',
+                'b': 'b - розширений (extra)',
+                'c': 'c - повний (extended)'
             }[x]
         )
        
@@ -101,34 +101,34 @@ with st.form("Store Data"):
     st.markdown("**Історичні данні продаж**")
     c2, c3, c4 = st.columns(3)
     with c2:
-        sales_lag1 = st.number_input("Sales_Lag1", min_value=0, value=8000, step=100)
-        sales_lag7  = st.number_input("Sales_Lag7", min_value=0, value=8100, step=100)
+        sales_lag1 = st.number_input("1 день тому ", min_value=0, value=8000, step=100)
+        sales_lag7  = st.number_input("7 днів тому", min_value=0, value=8100, step=100)
     with c3:
-        sales_lag2 = st.number_input("Sales_Lag2", min_value=0, value=7500, step=100)
-        sales_lag14 = st.number_input("Sales_Lag14", min_value=0, value=7900, step=100)
+        sales_lag2 = st.number_input("2 дні тому", min_value=0, value=7500, step=100)
+        sales_lag14 = st.number_input("14 днів тому", min_value=0, value=7900, step=100)
     with c4:
-        sales_lag3 = st.number_input("Sales_Lag3", min_value=0, value=7200, step=100)
-        sales_lag30 = st.number_input("Sales_Lag30", min_value=0, value=7700, step=100)
+        sales_lag3 = st.number_input("3 дні тому", min_value=0, value=7200, step=100)
+        sales_lag30 = st.number_input("30 днів тому", min_value=0, value=7700, step=100)
 
     st.markdown("**Історичні данні клієнтів**")
     c5, c6, c7 = st.columns(3)
 
     with c5:
-        cust_lag1 = st.number_input("Customers_Lag1", min_value=0, value=900, step=10)
+        cust_lag1 = st.number_input("1 день тому", min_value=0, value=900, step=10)
     with c6:
-        cust_lag7 = st.number_input("Customers_Lag7", min_value=0, value=870, step=10)
+        cust_lag7 = st.number_input("7 днів тому", min_value=0, value=870, step=10)
     with c7:
-        spc_lag1 = st.number_input("SalesPerCustomer_Lag1", min_value=0.0, value=8.5, step=0.1, format="%.1f")
+        spc_lag1 = st.number_input("Середній чек вчора", min_value=0.0, value=8.5, step=0.1, format="%.1f")
 
     st.markdown("**Свята**")
     state_holiday = st.selectbox(
         "Державне свято",
         options=['0','a','b','c'],
         format_func=lambda x: {
-            '0': '0 – немає свята',
-            'a': 'a – державне (public)',
-            'b': 'b – Великдень (Easter)',
-            'c': 'c – Різдво (Christmas)'
+            '0': '0 - немає свята',
+            'a': 'a - державне (public)',
+            'b': 'b - Великдень (Easter)',
+            'c': 'c - Різдво (Christmas)'
         }[x]
     )
     school_hol = st.checkbox("Шкільні канікули", value=False)
@@ -139,14 +139,14 @@ with st.form("Store Data"):
     with c10:
         promo = st.checkbox("Промо сьогодні", value=False)   
     with c11:
-        promo2 = st.checkbox("Promo2 активна", value=False)
+        promo2 = st.checkbox("Довгострокова промо", value=False)
     with c12:
-        is_promo_month = st.checkbox("IsPromoMonth", value=False)
+        is_promo_month = st.checkbox("Місяць промо", value=False)
 
-    promo2w = st.number_input("Promo2Weeks", min_value=0, value=0, step=1)
+    promo2w = st.number_input("Тижнів Promo2 активне", min_value=0, value=0, step=1)
 
     # --- Submit ---
-    submitted = st.form_submit_button("Передбачити")
+    submitted = st.form_submit_button("Передбачити продажі")
     
     if submitted:
         # Календарні фічі з дати
